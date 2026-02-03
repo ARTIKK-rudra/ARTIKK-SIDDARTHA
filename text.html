@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <script>
+        function validateForm() {
+
+            // Get values
+            var name = document.getElementById("name").value.trim();
+            var email = document.getElementById("email").value.trim();
+            var phone = document.getElementById("phone").value.trim();
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            // Clear previous error messages
+            document.getElementById("nameError").innerHTML = "";
+            document.getElementById("emailError").innerHTML = "";
+            document.getElementById("phoneError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+            document.getElementById("confirmPasswordError").innerHTML = "";
+
+            var valid = true;
+
+            if (name === "") {
+                document.getElementById("nameError").innerHTML = "Name is required";
+                valid = false;
+            }
+
+            if (email === "") {
+                document.getElementById("emailError").innerHTML = "Email is required";
+                valid = false;
+            }
+
+            if (!/^[0-9]{10}$/.test(phone)) {
+                document.getElementById("phoneError").innerHTML = "Enter 10-digit phone number";
+                valid = false;
+            }
+
+            if (password.length < 6) {
+                document.getElementById("passwordError").innerHTML = "Minimum 6 characters required";
+                valid = false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById("confirmPasswordError").innerHTML = "Passwords do not match";
+                valid = false;
+            }
+
+            return valid;
+        }
+    </script>
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+
+    Full Name:<br>
+    <input type="text" id="name"><br>
+    <span id="nameError"></span><br><br>
+
+    Email:<br>
+    <input type="email" id="email"><br>
+    <span id="emailError"></span><br><br>
+
+    Phone Number:<br>
+    <input type="text" id="phone"><br>
+    <span id="phoneError"></span><br><br>
+
+    Password:<br>
+    <input type="password" id="password"><br>
+    <span id="passwordError"></span><br><br>
+
+    Confirm Password:<br>
+    <input type="password" id="confirmPassword"><br>
+    <span id="confirmPasswordError"></span><br><br>
+
+    <input type="submit" value="Register">
+
+</form>
+
+</body>
+</html>
