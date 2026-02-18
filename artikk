@@ -1,0 +1,23 @@
+pipeline
+{
+   agent any
+stages
+{
+   stage("build")
+   {
+   steps
+   {
+     echo "building project"
+     sh 'javac Helloworld.java'
+   }
+   }
+   stage("test")
+   {
+   steps
+   {
+   echo "testing the project"
+   sh 'javac HelloWorld'
+}
+}
+}
+}
